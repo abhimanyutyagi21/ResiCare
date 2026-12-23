@@ -2,8 +2,10 @@ import { Card, EmptyState, ErrorState, Loading, PageHeader, StatCard, Stars } fr
 import { useFetch } from '../../hooks/useFetch.js';
 import { api } from '../../api/client.js';
 import { byNewest, fmtDate } from '../../utils/format.js';
+import { useTranslation } from 'react-i18next';
 
 export default function AdminFeedback() {
+  const { t } = useTranslation();
   const { data, loading, error, reload } = useFetch(() => api.feedback.list());
   if (loading && !data) return <Loading />;
   if (error) return <ErrorState error={error} onRetry={reload} />;
@@ -13,13 +15,13 @@ export default function AdminFeedback() {
 
   return (
     <>
-      <PageHeader title="Feedback" subtitle="What residents are saying about resolved complaints." />
+      <PageHeader title={t('resident.fbTitle')} subtitle={t('admin.fbSub')} />
       <div className="grid grid-cols-2" style={{ gap: '1rem', marginBottom: '1.5rem', maxWidth: '28rem' }}>
-        <StatCard label="Total Feedback" value={data.length} />
-        <StatCard label="Average Rating" value={avg} tone="success" />
+        <StatCard label={t('admin.totalFb')} value={data.length} />
+        <StatCard label={t('admin.avgRating')} value={avg} tone="success" />
       </div>
       {sorted.length === 0 ? (
-        <EmptyState title="No feedback yet" message="Feedback submitted by residents will appear here." icon="feedback" />
+        <EmptyState title={t('resident.noFb')} message={t('admin.fbEmptyMsg')} icon="feedback" />
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
           {sorted.map((f) => (

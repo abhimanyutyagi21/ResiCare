@@ -2,16 +2,18 @@ import { Card, EmptyState, ErrorState, Loading, PageHeader, Stars } from '../../
 import { useFetch } from '../../hooks/useFetch.js';
 import { api } from '../../api/client.js';
 import { byNewest, fmtDate } from '../../utils/format.js';
+import { useTranslation } from 'react-i18next';
 
 export default function ResidentFeedback() {
+  const { t } = useTranslation();
   const { data, loading, error, reload } = useFetch(() => api.feedback.list());
   const items = [...(data || [])].sort(byNewest('date'));
 
   return (
     <>
-      <PageHeader title="Feedback" subtitle="Feedback you've submitted for resolved complaints." />
+      <PageHeader title={t('resident.fbTitle')} subtitle={t('resident.fbSub')} />
       {loading && !data ? <Loading /> : error ? <ErrorState error={error} onRetry={reload} /> : items.length === 0 ? (
-        <EmptyState title="No feedback yet" message="Once a complaint is closed, you can rate the service here." icon="feedback" />
+        <EmptyState title={t('resident.noFb')} message={t('resident.noFbMsg')} icon="feedback" />
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
           {items.map((f) => (

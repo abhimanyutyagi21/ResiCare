@@ -66,3 +66,12 @@ All routes are under `/api`; send `Authorization: Bearer <token>`.
 - Separate hosts: set `VITE_API_URL` / `VITE_ASSET_URL` for the frontend and `CLIENT_ORIGIN` for the backend.
 - Neon needs no extra setup: SSL is automatic. Cold starts after idle can add ~1s to the first request.
 - **Uploads:** Neon stores data only, not files, and many hosts have ephemeral disks. Mount a persistent disk at `UPLOAD_DIR`, or swap `middleware/upload.js` for S3/Cloudinary.
+
+## Language support (English / Hindi)
+
+The interface can be switched between English and Hindi (हिन्दी) with the language selector in the landing header, on the login and sign up pages, in the app sidebar and on the Settings page. The choice is saved in `localStorage` (`resicare_lang`); on a first visit the browser language is used.
+
+- Built with `i18next` and `react-i18next` (set up in `frontend/src/i18n/index.js`).
+- All visible text lives in `frontend/src/i18n/en.json` and `hi.json`. To add a language, copy `en.json`, translate it, register it in `index.js` and add an option in `components/LanguageSwitcher.jsx`.
+- Stored values such as status, priority and category stay in English in the database and are translated only when displayed.
+- Text typed by users (complaint titles, announcements, names) and error messages returned by the server are not translated.

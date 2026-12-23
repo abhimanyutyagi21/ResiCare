@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import { fmtDate } from '../utils/format.js';
+import { useTranslation } from 'react-i18next';
 
 /* ───────────── Buttons ───────────── */
 const SIZES = {
@@ -60,8 +61,9 @@ const STATUS_COLORS = {
   Closed: ['var(--chip-bg)', 'var(--text-secondary)'],
 };
 export function StatusBadge({ status }) {
+  const { t } = useTranslation();
   const [bg, fg] = STATUS_COLORS[status] || STATUS_COLORS.Pending;
-  return <span style={{ ...badgeBase, background: bg, color: fg }}>{status}</span>;
+  return <span style={{ ...badgeBase, background: bg, color: fg }}>{t(`status.${status}`, status)}</span>;
 }
 const PRIORITY_COLORS = {
   Low: ['var(--chip-bg)', 'var(--text-secondary)'],
@@ -70,8 +72,9 @@ const PRIORITY_COLORS = {
   Emergency: ['var(--emergency-bg)', 'var(--emergency)'],
 };
 export function PriorityBadge({ priority }) {
+  const { t } = useTranslation();
   const [bg, fg] = PRIORITY_COLORS[priority] || PRIORITY_COLORS.Low;
-  return <span style={{ ...badgeBase, gap: 4, background: bg, color: fg }}>{priority === 'Emergency' && '\u26A0 '}{priority}</span>;
+  return <span style={{ ...badgeBase, gap: 4, background: bg, color: fg }}>{priority === 'Emergency' && '\u26A0 '}{t(`priority.${priority}`, priority)}</span>;
 }
 
 /* ───────────── Layout bits ───────────── */
@@ -123,15 +126,17 @@ export function UserAvatar({ name, size = 36 }) {
   );
 }
 
-export function Loading({ label = 'Loading…' }) {
-  return <p style={{ padding: '3rem 0', textAlign: 'center', fontSize: '0.875rem', color: 'var(--muted)' }}>{label}</p>;
+export function Loading({ label }) {
+  const { t } = useTranslation();
+  return <p style={{ padding: '3rem 0', textAlign: 'center', fontSize: '0.875rem', color: 'var(--muted)' }}>{label || t('common.loading')}</p>;
 }
 
 export function ErrorState({ error, onRetry }) {
+  const { t } = useTranslation();
   return (
     <div style={{ padding: '2rem', textAlign: 'center', border: '1px solid var(--error)', borderRadius: '0.85rem', background: 'var(--error-bg)' }}>
-      <p style={{ color: 'var(--error)', fontSize: '0.875rem', marginBottom: '0.75rem' }}>{error?.message || 'Something went wrong.'}</p>
-      {onRetry && <Button variant="secondary" size="sm" onClick={onRetry}>Try again</Button>}
+      <p style={{ color: 'var(--error)', fontSize: '0.875rem', marginBottom: '0.75rem' }}>{error?.message || t('common.somethingWrong')}</p>
+      {onRetry && <Button variant="secondary" size="sm" onClick={onRetry}>{t('common.tryAgain')}</Button>}
     </div>
   );
 }
@@ -139,6 +144,7 @@ export function ErrorState({ error, onRetry }) {
 /* ───────────── Timeline, cards, stars ───────────── */
 const STAGES = ['Pending', 'Assigned', 'In Progress', 'Resolved', 'Closed'];
 export function Timeline({ status }) {
+  const { t } = useTranslation();
   const idx = STAGES.indexOf(status);
   return (
     <div style={{ display: 'flex', alignItems: 'center', width: '100%', overflowX: 'auto', padding: '0.5rem 0' }}>
@@ -148,7 +154,7 @@ export function Timeline({ status }) {
             <div style={{ width: 28, height: 28, borderRadius: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 600, background: i <= idx ? 'var(--primary)' : 'var(--chip-bg)', color: i <= idx ? '#fff' : 'var(--muted)' }}>
               {i < idx ? <Icon name="check" size={13} /> : i + 1}
             </div>
-            <p style={{ fontSize: '0.75rem', marginTop: '0.4rem', textAlign: 'center', color: i <= idx ? 'var(--text-primary)' : 'var(--muted)', fontWeight: i === idx ? 600 : 400 }}>{s}</p>
+            <p style={{ fontSize: '0.75rem', marginTop: '0.4rem', textAlign: 'center', color: i <= idx ? 'var(--text-primary)' : 'var(--muted)', fontWeight: i === idx ? 600 : 400 }}>{t(`status.${s}`)}</p>
           </div>
           {i < STAGES.length - 1 && <div style={{ height: 2, flex: 1, minWidth: 16, background: i < idx ? 'var(--primary)' : 'var(--chip-bg)' }} />}
         </div>
@@ -158,13 +164,14 @@ export function Timeline({ status }) {
 }
 
 export function ComplaintCard({ complaint: c, to }) {
+  const { t } = useTranslation();
   return (
     <Link to={to} className="hover:shadow-sm transition-shadow" style={{ display: 'block', textAlign: 'left', background: 'var(--card)', borderRadius: '0.85rem', border: '1px solid var(--border)', padding: '1rem' }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.75rem' }}>
         <div style={{ minWidth: 0 }}>
           <p className="font-mono text-xs" style={{ color: 'var(--muted)' }}>{c.id}</p>
           <p className="truncate" style={{ fontWeight: 500, marginTop: '0.15rem' }}>{c.title}</p>
-          <p style={{ fontSize: '0.75rem', marginTop: '0.25rem', color: 'var(--text-secondary)' }}>{c.category} &middot; {c.tower}-{c.flat}</p>
+          <p style={{ fontSize: '0.75rem', marginTop: '0.25rem', color: 'var(--text-secondary)' }}>{t(`category.${c.category}`, c.category)} &middot; {c.tower}-{c.flat}</p>
         </div>
         <StatusBadge status={c.status} />
       </div>
@@ -178,12 +185,13 @@ export function ComplaintCard({ complaint: c, to }) {
 
 const ANNOUNCEMENT_COLORS = { Normal: 'var(--info)', Important: 'var(--warning)', Emergency: 'var(--emergency)' };
 export function AnnouncementCard({ announcement: a, actions }) {
+  const { t } = useTranslation();
   return (
     <Card>
       <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: '0.4rem' }}>
-          <span style={{ fontSize: '0.75rem', fontWeight: 500, padding: '0.15rem 0.5rem', borderRadius: '0.5rem', background: 'var(--chip-bg)', color: 'var(--text-secondary)' }}>{a.category}</span>
-          {a.priority !== 'Normal' && <span style={{ fontSize: '0.75rem', fontWeight: 500, color: ANNOUNCEMENT_COLORS[a.priority] }}>{a.priority}</span>}
+          <span style={{ fontSize: '0.75rem', fontWeight: 500, padding: '0.15rem 0.5rem', borderRadius: '0.5rem', background: 'var(--chip-bg)', color: 'var(--text-secondary)' }}>{t(`annCategory.${a.category}`, a.category)}</span>
+          {a.priority !== 'Normal' && <span style={{ fontSize: '0.75rem', fontWeight: 500, color: ANNOUNCEMENT_COLORS[a.priority] }}>{t(`annPriority.${a.priority}`, a.priority)}</span>}
         </div>
         <h3 className="font-display font-bold">{a.title}</h3>
         <p style={{ fontSize: '0.875rem', marginTop: '0.25rem', color: 'var(--text-secondary)' }}>{a.description}</p>
@@ -196,12 +204,13 @@ export function AnnouncementCard({ announcement: a, actions }) {
 
 // Read-only stars when `onChange` is omitted, clickable when provided.
 export function Stars({ rating, onChange }) {
+  const { t } = useTranslation();
   return (
     <>
       {[1, 2, 3, 4, 5].map((n) => {
         const color = n <= rating ? 'var(--warning)' : 'var(--star-empty)';
         return onChange ? (
-          <button key={n} type="button" className="star-btn" onClick={() => onChange(n)} style={{ color }} aria-label={`${n} star${n > 1 ? 's' : ''}`}>
+          <button key={n} type="button" className="star-btn" onClick={() => onChange(n)} style={{ color }} aria-label={t('ui.stars', { count: n })}>
             <Icon name="star" size={26} />
           </button>
         ) : (
@@ -214,12 +223,13 @@ export function Stars({ rating, onChange }) {
 
 /* ───────────── Modal ───────────── */
 export function Modal({ title, onClose, maxWidth, footer, children }) {
+  const { t } = useTranslation();
   return (
     <div className="modal-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="modal-box anim-modal" style={maxWidth ? { maxWidth } : undefined} role="dialog" aria-modal="true" aria-label={title}>
         <div className="modal-head">
           <h3 className="font-display font-bold text-lg">{title}</h3>
-          <button type="button" onClick={onClose} aria-label="Close"><Icon name="x" size={18} /></button>
+          <button type="button" onClick={onClose} aria-label={t('common.close')}><Icon name="x" size={18} /></button>
         </div>
         <div className="modal-body">{children}</div>
         {footer && <div className="modal-foot">{footer}</div>}

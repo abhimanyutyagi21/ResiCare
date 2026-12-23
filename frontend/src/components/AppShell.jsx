@@ -2,33 +2,35 @@ import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
+import LanguageSwitcher from './LanguageSwitcher.jsx';
 import { UserAvatar } from './ui.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useTranslation } from 'react-i18next';
 
 const NAV_ITEMS = {
   resident: [
-    ['Dashboard', 'dashboard', '/resident/dashboard'],
-    ['My Complaints', 'complaints', '/resident/complaints'],
-    ['Report Issue', 'plus', '/resident/complaints/new'],
-    ['Announcements', 'announcement', '/resident/announcements'],
-    ['Feedback', 'feedback', '/resident/feedback'],
-    ['Profile', 'profile', '/profile'],
-    ['Settings', 'settings', '/settings'],
+    ['nav.dashboard', 'dashboard', '/resident/dashboard'],
+    ['nav.myComplaints', 'complaints', '/resident/complaints'],
+    ['nav.reportIssue', 'plus', '/resident/complaints/new'],
+    ['nav.announcements', 'announcement', '/resident/announcements'],
+    ['nav.feedback', 'feedback', '/resident/feedback'],
+    ['nav.profile', 'profile', '/profile'],
+    ['nav.settings', 'settings', '/settings'],
   ],
   admin: [
-    ['Dashboard', 'dashboard', '/admin/dashboard'],
-    ['Complaints', 'complaints', '/admin/complaints'],
-    ['Announcements', 'announcement', '/admin/announcements'],
-    ['Gate Entry', 'gate', '/admin/gate-entry'],
-    ['Feedback', 'feedback', '/admin/feedback'],
-    ['Profile', 'profile', '/profile'],
-    ['Settings', 'settings', '/settings'],
+    ['nav.dashboard', 'dashboard', '/admin/dashboard'],
+    ['nav.complaints', 'complaints', '/admin/complaints'],
+    ['nav.announcements', 'announcement', '/admin/announcements'],
+    ['nav.gateEntry', 'gate', '/admin/gate-entry'],
+    ['nav.feedback', 'feedback', '/admin/feedback'],
+    ['nav.profile', 'profile', '/profile'],
+    ['nav.settings', 'settings', '/settings'],
   ],
   worker: [
-    ['Dashboard', 'dashboard', '/worker/dashboard'],
-    ['Assigned Complaints', 'complaints', '/worker/complaints'],
-    ['Profile', 'profile', '/profile'],
-    ['Settings', 'settings', '/settings'],
+    ['nav.dashboard', 'dashboard', '/worker/dashboard'],
+    ['nav.assignedComplaints', 'complaints', '/worker/complaints'],
+    ['nav.profile', 'profile', '/profile'],
+    ['nav.settings', 'settings', '/settings'],
   ],
 };
 
@@ -41,6 +43,7 @@ function activePathFor(items, pathname) {
 }
 
 export default function AppShell() {
+  const { t } = useTranslation();
   const { user, logout } = useAuth();
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -57,7 +60,7 @@ export default function AppShell() {
       <nav className="sidebar-nav">
         {items.map(([label, icon, path]) => (
           <Link key={path} to={path} className={`sidebar-link${active === path ? ' active' : ''}`}>
-            <Icon name={icon} size={17} /><span>{label}</span>
+            <Icon name={icon} size={17} /><span>{t(label)}</span>
           </Link>
         ))}
       </nav>
@@ -66,12 +69,13 @@ export default function AppShell() {
           <UserAvatar name={user.name} size={32} />
           <div style={{ minWidth: 0, flex: 1 }}>
             <p className="truncate" style={{ fontSize: '0.875rem', fontWeight: 500 }}>{user.name}</p>
-            <p className="capitalize" style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>{user.role}</p>
+            <p style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>{t(`role.${user.role}`)}</p>
           </div>
           <ThemeToggle />
         </div>
+        <div style={{ padding: '0 0.25rem 0.5rem' }}><LanguageSwitcher /></div>
         <button type="button" onClick={logout} className="sidebar-link" style={{ width: '100%', textAlign: 'left', color: 'var(--error)' }}>
-          <Icon name="logout" size={17} /><span>Logout</span>
+          <Icon name="logout" size={17} /><span>{t('common.logout')}</span>
         </button>
       </div>
     </>
@@ -90,11 +94,11 @@ export default function AppShell() {
 
       <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
         <header className="mobile-topbar">
-          <button type="button" onClick={() => setMenuOpen(true)} className="focus-ring" style={{ padding: 6, borderRadius: '0.5rem' }} aria-label="Open menu">
+          <button type="button" onClick={() => setMenuOpen(true)} className="focus-ring" style={{ padding: 6, borderRadius: '0.5rem' }} aria-label={t('nav.openMenu')}>
             <Icon name="menu" size={20} />
           </button>
           <span className="font-display font-bold">ResiCare</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><ThemeToggle /><UserAvatar name={user.name} size={28} /></div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><LanguageSwitcher /><ThemeToggle /><UserAvatar name={user.name} size={28} /></div>
         </header>
         <main className="app-main anim-page"><Outlet /></main>
       </div>

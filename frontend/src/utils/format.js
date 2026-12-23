@@ -1,11 +1,14 @@
+import i18n from '../i18n';
+const loc = () => (i18n.language === 'hi' ? 'hi-IN' : loc());
+
 export function fmtDate(iso) {
-  return new Date(iso).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  return new Date(iso).toLocaleDateString(loc(), { day: '2-digit', month: 'short', year: 'numeric' });
 }
 export function fmtDateTime(iso) {
   const d = new Date(iso);
   return (
-    d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + ', ' +
-    d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })
+    d.toLocaleDateString(loc(), { day: '2-digit', month: 'short' }) + ', ' +
+    d.toLocaleTimeString(loc(), { hour: 'numeric', minute: '2-digit' })
   );
 }
 export const byNewest = (field = 'createdAt') => (a, b) => new Date(b[field]) - new Date(a[field]);

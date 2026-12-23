@@ -3,8 +3,10 @@ import { Card, ComplaintCard, ErrorState, Loading, PageHeader, StatCard, StatusB
 import { useFetch } from '../../hooks/useFetch.js';
 import { api } from '../../api/client.js';
 import { byNewest, isDone } from '../../utils/format.js';
+import { useTranslation } from 'react-i18next';
 
 export default function AdminDashboard() {
+  const { t } = useTranslation();
   const { data: c, loading, error, reload } = useFetch(() => api.complaints.list());
   if (loading && !c) return <Loading />;
   if (error) return <ErrorState error={error} onRetry={reload} />;
@@ -21,19 +23,19 @@ export default function AdminDashboard() {
 
   return (
     <>
-      <PageHeader title="Good morning, Admin" subtitle="Here's your society maintenance overview." />
+      <PageHeader title={t('admin.greeting')} subtitle={t('admin.overview')} />
       <div className="grid stat-grid-5" style={{ gap: '1rem', marginBottom: '2rem' }}>
-        <StatCard label="Total Complaints" value={stats.total} />
-        <StatCard label="Pending" value={stats.pending} tone="warning" />
-        <StatCard label="In Progress" value={stats.progress} />
-        <StatCard label="Resolved" value={stats.resolved} tone="success" />
-        <StatCard label="High Priority" value={stats.high} tone="emergency" />
+        <StatCard label={t('admin.total')} value={stats.total} />
+        <StatCard label={t('resident.pending')} value={stats.pending} tone="warning" />
+        <StatCard label={t('resident.inProgress')} value={stats.progress} />
+        <StatCard label={t('resident.resolved')} value={stats.resolved} tone="success" />
+        <StatCard label={t('admin.highPriority')} value={stats.high} tone="emergency" />
       </div>
 
       {emergency.length > 0 && (
         <Card style={{ borderColor: 'var(--emergency)', background: 'var(--emergency-bg)', marginBottom: '1.5rem' }}>
           <p style={{ fontSize: '0.875rem', fontWeight: 600, marginBottom: '0.5rem', color: 'var(--emergency)' }}>
-            &#9888; {emergency.length} emergency complaint{emergency.length > 1 ? 's' : ''} need attention
+            &#9888; {t('admin.emergency', { count: emergency.length })}
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {emergency.map((x) => (
@@ -46,8 +48,8 @@ export default function AdminDashboard() {
       )}
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-        <h2 className="font-display font-bold">Recent complaints</h2>
-        <Link to="/admin/complaints" style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--primary)' }}>View all</Link>
+        <h2 className="font-display font-bold">{t('resident.recent')}</h2>
+        <Link to="/admin/complaints" style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--primary)' }}>{t('common.viewAll')}</Link>
       </div>
       <div className="grid sm-2col" style={{ gap: '0.75rem' }}>
         {recent.map((x) => <ComplaintCard key={x.id} complaint={x} to={`/admin/complaints/${x.id}`} />)}

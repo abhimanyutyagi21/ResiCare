@@ -2,55 +2,32 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import ThemeToggle from '../components/ThemeToggle.jsx';
+import LanguageSwitcher from '../components/LanguageSwitcher.jsx';
 import { Button } from '../components/ui.jsx';
+import { useTranslation } from 'react-i18next';
 
 /* ───────────── Static content ───────────── */
-const FEATURES = [
-  { icon: 'complaints', color: 'var(--accent-blue)', title: 'Maintenance complaints', text: 'Residents report issues with a category, location, priority and an optional photo.' },
-  { icon: 'history', color: 'var(--accent-orange)', title: 'Complaint tracking', text: 'Every complaint moves through Pending, Assigned, In Progress, Resolved and Closed.' },
-  { icon: 'announcement', color: 'var(--accent-teal)', title: 'Announcements', text: 'Admins publish updates residents actually see — general, maintenance, security or emergency.' },
-  { icon: 'dashboard', color: 'var(--accent-purple)', title: 'Role-based dashboards', text: 'Residents, admins and workers each get a dashboard built for what they need to do.' },
-  { icon: 'feedback', color: 'var(--accent-pink)', title: 'Feedback', text: 'Residents rate the resolution once a complaint is closed, so quality stays visible.' },
+// Only the non-text parts stay here; every visible string lives in src/i18n/*.json.
+const FEATURE_META = [
+  { icon: 'complaints', color: 'var(--accent-blue)' },
+  { icon: 'history', color: 'var(--accent-orange)' },
+  { icon: 'announcement', color: 'var(--accent-teal)' },
+  { icon: 'dashboard', color: 'var(--accent-purple)' },
+  { icon: 'feedback', color: 'var(--accent-pink)' },
 ];
-const STEPS = [
-  ['01', 'Report', 'A resident reports a maintenance issue with the details that matter.', null],
-  ['02', 'Assign', 'The admin reviews the complaint and assigns it to a worker.', 'var(--accent-orange)'],
-  ['03', 'Resolve', 'The worker updates the status as the work gets done.', 'var(--accent-teal)'],
-  ['04', 'Close', 'The resident confirms the fix and leaves feedback.', 'var(--accent-purple)'],
-];
-const PROBLEMS = [
-  'Complaints shared over WhatsApp groups get buried in minutes.',
-  'Phone calls and verbal requests leave no record of what was promised.',
-  'Nobody is clearly responsible, so issues sit unresolved.',
-  'Announcements posted on noticeboards go unnoticed.',
-];
+const STEP_META = [['01', null], ['02', 'var(--accent-orange)'], ['03', 'var(--accent-teal)'], ['04', 'var(--accent-purple)']];
 const MARQUEE = [1, 9, 2, 10, 3, 20, 21, 11, 5, 12, 6, 14, 20, 15, 8, 16];
-const SOCIETIES = [
-  [12, 'High-Rise Towers', 'Multiple blocks, hundreds of flats'],
-  [18, 'Gated Villas', 'Independent homes, one gate'],
-  [8, 'Small Societies', 'A handful of buildings, tight-knit'],
+const SOCIETY_IMAGES = [12, 18, 8];
+const ROLE_META = [
+  { key: 'resident', color: 'var(--accent-blue)', img: '/images/21.jpg' },
+  { key: 'admin', color: 'var(--accent-orange)', img: '/images/admin.jpg' },
+  { key: 'worker', color: 'var(--accent-teal)', img: '/images/worker.jpg' },
 ];
-const ROLES = [
-  { key: 'resident', label: 'Resident', color: 'var(--accent-blue)', img: '/images/21.jpg', title: 'Report it once. Watch it get fixed.',
-    text: 'Snap a photo, pick a category and priority, and drop a pin on the location — your complaint is in the queue with a status you can track anytime.',
-    bullets: ['Live status: Pending \u2192 Assigned \u2192 In Progress \u2192 Resolved', 'Push updates when your issue moves forward', "Rate the fix once it's closed"], cta: 'Sign up as a resident' },
-  { key: 'admin', label: 'Admin', color: 'var(--accent-orange)', img: '/images/admin.jpg', title: 'Every complaint, one queue.',
-    text: 'See every open issue across the society, assign it to the right worker in a tap, and publish announcements residents actually read.',
-    bullets: ['Filter by tower, category or urgency', 'Assign & reassign workers instantly', 'Broadcast general, maintenance or emergency updates'], cta: 'Sign up as an admin' },
-  { key: 'worker', label: 'Worker', color: 'var(--accent-teal)', img: '/images/worker.jpg', title: 'Your job list, always up to date.',
-    text: "No more phone calls chasing details — see what's assigned to you, where it is, and mark it done straight from your phone.",
-    bullets: ['Jobs sorted by priority automatically', 'Update status on site, no paperwork', "Full history of every job you've closed"], cta: 'Sign up as a worker' },
-];
-const TESTIMONIALS = [
-  ['"We used to chase people on a WhatsApp group for every leaking pipe. Now every complaint has an owner and a status."', 'Priya Nair \u2014 Committee Secretary, Bengaluru'],
-  ['"Residents can finally see who\'s fixing what and when. Complaints about \'nothing gets done\' have dropped a lot."', 'Rohit Malhotra \u2014 Resident, Gurugram'],
-  ['"My whole day used to be scattered phone calls. Now I just open my queue and know exactly where to go next."', 'Sunil Kumar \u2014 Maintenance Worker, Pune'],
-];
-const FAQS = [
-  ['Is ResiCare free to use?', 'Yes — you can sign up and try it with any of the three roles, free.'],
-  ['Where is my data stored?', 'Your data is stored on the ResiCare server and protected behind your account login.'],
-  ['Can one society have residents, admins and workers together?', "Yes — that's the whole idea. Each role gets its own dashboard, but they all work off the same complaints."],
-  ['What happens after a complaint is marked resolved?', 'The resident gets notified and can leave a rating, closing the loop on that issue.'],
+const STAT_META = [['5', 'blue'], ['3', 'orange'], ['8', 'teal'], ['100%', 'purple']];
+const SPOT_META = [
+  { to: '/signup', color: 'var(--accent-blue)', delay: undefined },
+  { href: '#features', color: 'var(--accent-orange)', delay: '80ms' },
+  { href: '#how-it-works', color: 'var(--accent-teal)', delay: '160ms' },
 ];
 
 const h2 = { fontSize: '1.875rem', fontWeight: 700 };
@@ -84,6 +61,7 @@ function useRevealOnScroll(rootRef) {
 
 /* ───────────── Sections ───────────── */
 function Nav() {
+  const { t } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -91,27 +69,27 @@ function Nav() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-  const anchors = (<><a href="#features">Features</a><a href="#how-it-works">How It Works</a><a href="#about">About</a></>);
+  const anchors = (<><a href="#features">{t('landing.nav.features')}</a><a href="#how-it-works">{t('landing.nav.how')}</a><a href="#about">{t('landing.nav.about')}</a></>);
   return (
     <header className={`marketing-nav${scrolled ? ' scrolled' : ''}`}>
       <div className="marketing-nav-inner">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><div className="brand-mark">R</div><span className="font-display font-extrabold text-lg">ResiCare</span></div>
         <nav className="marketing-links md-only">{anchors}</nav>
         <div className="marketing-cta md-only">
-          <ThemeToggle />
-          <Button variant="ghost" to="/login">Login</Button>
-          <Button to="/signup">Get Started</Button>
+          <LanguageSwitcher /><ThemeToggle />
+          <Button variant="ghost" to="/login">{t('common.login')}</Button>
+          <Button to="/signup">{t('landing.nav.getStarted')}</Button>
         </div>
         <div className="lg-hidden" style={{ alignItems: 'center', gap: 6 }}>
-          <ThemeToggle />
-          <button type="button" className="focus-ring" onClick={() => setOpen((o) => !o)} style={{ padding: 6, borderRadius: '0.5rem' }} aria-label="Toggle menu"><Icon name="menu" size={20} /></button>
+          <LanguageSwitcher /><ThemeToggle />
+          <button type="button" className="focus-ring" onClick={() => setOpen((o) => !o)} style={{ padding: 6, borderRadius: '0.5rem' }} aria-label={t('landing.nav.toggleMenu')}><Icon name="menu" size={20} /></button>
         </div>
       </div>
       {open && (
         <div className="marketing-mobile-menu" onClick={() => setOpen(false)}>
           {anchors}
-          <Button variant="secondary" to="/login" style={{ width: '100%' }}>Login</Button>
-          <Button to="/signup" style={{ width: '100%' }}>Get Started</Button>
+          <Button variant="secondary" to="/login" style={{ width: '100%' }}>{t('common.login')}</Button>
+          <Button to="/signup" style={{ width: '100%' }}>{t('landing.nav.getStarted')}</Button>
         </div>
       )}
     </header>
@@ -119,6 +97,7 @@ function Nav() {
 }
 
 function Hero() {
+  const { t } = useTranslation();
   const mock = useRef(null);
   const onMove = (e) => {
     const r = mock.current.getBoundingClientRect();
@@ -146,13 +125,13 @@ function Hero() {
       <div className="hero-overlay" />
       <div className="hero-section">
         <div>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(255,255,255,0.14)', border: '1px solid rgba(255,255,255,0.3)', color: '#fff', fontSize: '0.75rem', fontWeight: 600, padding: '0.35rem 0.8rem', borderRadius: 9999, marginBottom: '1rem', backdropFilter: 'blur(6px)' }}>&#9733; Built for Indian housing societies</span>
-          <h1 className="font-display hero-title">A simpler way to manage your society.</h1>
-          <p className="hero-sub">Report maintenance issues, track repairs, and stay updated with everything happening in your residential community.</p>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(255,255,255,0.14)', border: '1px solid rgba(255,255,255,0.3)', color: '#fff', fontSize: '0.75rem', fontWeight: 600, padding: '0.35rem 0.8rem', borderRadius: 9999, marginBottom: '1rem', backdropFilter: 'blur(6px)' }}>{t('landing.badge')}</span>
+          <h1 className="font-display hero-title">{t('landing.heroTitle')}</h1>
+          <p className="hero-sub">{t('landing.heroSub')}</p>
           <div style={{ marginTop: '2rem', display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            <Button size="lg" to="/signup">Get Started</Button>
+            <Button size="lg" to="/signup">{t('landing.nav.getStarted')}</Button>
             <button type="button" className="btn focus-ring hero-secondary-btn" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: '0.65rem', fontWeight: 500, cursor: 'pointer', padding: '0.75rem 1.5rem', fontSize: '1rem' }}
-              onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}>See How It Works</button>
+              onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}>{t('landing.seeHow')}</button>
           </div>
         </div>
         <div ref={mock} className="hero-mock float-anim" onMouseEnter={() => { mock.current.style.animationPlayState = 'paused'; }}
@@ -161,14 +140,14 @@ function Hero() {
             <div style={{ display: 'flex', gap: 8, marginBottom: '1rem' }}>
               <span className="dot" style={{ background: '#fca5a5' }} /><span className="dot" style={{ background: '#fcd34d' }} /><span className="dot" style={{ background: '#6ee7b7' }} />
             </div>
-            <div className="grid grid-cols-3" style={{ gap: 12, marginBottom: '1rem' }}>{stat('Active', 6)}{stat('Pending', 3)}{stat('Resolved', 18)}</div>
+            <div className="grid grid-cols-3" style={{ gap: 12, marginBottom: '1rem' }}>{stat(t('landing.mockActive'), 6)}{stat(t('landing.mockPending'), 3)}{stat(t('landing.mockResolved'), 18)}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: '1rem' }}>
-              {row('Lift making loud noise', pill('var(--info-bg)', 'var(--info)', 'In Progress'))}
-              {row('Kitchen tap leaking', pill('var(--success-bg)', 'var(--success)', 'Resolved'))}
-              {row('Power socket sparking', pill('var(--info-bg)', 'var(--info)', 'Assigned'))}
+              {row(t('landing.mockRow1'), pill('var(--info-bg)', 'var(--info)', t('status.In Progress')))}
+              {row(t('landing.mockRow2'), pill('var(--success-bg)', 'var(--success)', t('status.Resolved')))}
+              {row(t('landing.mockRow3'), pill('var(--info-bg)', 'var(--info)', t('status.Assigned')))}
             </div>
             <div style={{ borderRadius: '0.65rem', padding: '0.75rem', background: 'var(--success-bg)' }}>
-              <p style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--primary)' }}>&#128227; Water supply maintenance on Sunday, 10 AM&ndash;2 PM.</p>
+              <p style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--primary)' }}>{t('landing.mockNotice')}</p>
             </div>
           </div>
         </div>
@@ -178,6 +157,7 @@ function Hero() {
 }
 
 function RoleShowcase() {
+  const { t } = useTranslation();
   const [active, setActive] = useState('resident');
   const tabs = useRef({});
   const glider = useRef(null);
@@ -190,33 +170,38 @@ function RoleShowcase() {
   }, [active]);
   return (
     <section id="about" className="section-inner reveal">
-      <h2 className="font-display" style={h2}>Built for everyone in the society.</h2>
-      <p style={{ marginTop: '0.6rem', color: 'var(--text-secondary)', maxWidth: '34rem' }}>Click a role to see what their day looks like on ResiCare.</p>
+      <h2 className="font-display" style={h2}>{t('landing.builtTitle')}</h2>
+      <p style={{ marginTop: '0.6rem', color: 'var(--text-secondary)', maxWidth: '34rem' }}>{t('landing.builtSub')}</p>
       <div className="role-tabs">
-        {ROLES.map((r) => (
-          <button key={r.key} ref={(el) => { tabs.current[r.key] = el; }} type="button" className={`role-tab${active === r.key ? ' active' : ''}`} onClick={() => setActive(r.key)}>{r.label}</button>
+        {ROLE_META.map((r) => (
+          <button key={r.key} ref={(el) => { tabs.current[r.key] = el; }} type="button" className={`role-tab${active === r.key ? ' active' : ''}`} onClick={() => setActive(r.key)}>{t(`role.${r.key}`)}</button>
         ))}
         <span ref={glider} className="role-tab-glider" />
       </div>
       <div className="role-showcase">
-        {ROLES.map((r) => (
+        {ROLE_META.map((r) => {
+          const copy = t(`landing.roles.${r.key}`, { returnObjects: true });
+          return (
           <div key={r.key} className={`role-panel${active === r.key ? ' active' : ''}`}>
-            <div className="role-panel-img-wrap"><img src={r.img} alt={`${r.label} using ResiCare`} loading="lazy" /></div>
+            <div className="role-panel-img-wrap"><img src={r.img} alt={t(`role.${r.key}`)} loading="lazy" /></div>
             <div className="role-panel-copy">
-              <span className="role-chip" style={{ background: `${r.color}22`, color: r.color }}>{r.label}</span>
-              <h3 className="font-display font-bold" style={{ fontSize: '1.5rem', marginTop: '0.75rem' }}>{r.title}</h3>
-              <p style={{ marginTop: '0.6rem', color: 'var(--text-secondary)' }}>{r.text}</p>
-              <ul className="role-check-list">{r.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
-              <Button to="/signup" style={{ marginTop: '1.25rem', padding: '0.7rem 1.35rem', fontSize: '0.9rem' }}>{r.cta} &rarr;</Button>
+              <span className="role-chip" style={{ background: `${r.color}22`, color: r.color }}>{t(`role.${r.key}`)}</span>
+              <h3 className="font-display font-bold" style={{ fontSize: '1.5rem', marginTop: '0.75rem' }}>{copy.title}</h3>
+              <p style={{ marginTop: '0.6rem', color: 'var(--text-secondary)' }}>{copy.text}</p>
+              <ul className="role-check-list">{copy.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+              <Button to="/signup" style={{ marginTop: '1.25rem', padding: '0.7rem 1.35rem', fontSize: '0.9rem' }}>{copy.cta} &rarr;</Button>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
 }
 
 function Testimonials() {
+  const { t } = useTranslation();
+  const TESTIMONIALS = t('landing.testimonials', { returnObjects: true });
   const [idx, setIdx] = useState(0);
   useEffect(() => {
     const iv = setInterval(() => setIdx((i) => (i + 1) % TESTIMONIALS.length), 5000);
@@ -225,10 +210,10 @@ function Testimonials() {
   return (
     <section className="section-band reveal">
       <div className="section-inner-narrow">
-        <h2 className="font-display" style={h2}>What people say after switching.</h2>
+        <h2 className="font-display" style={h2}>{t('landing.testimonialsTitle')}</h2>
         <div className="testimonial-slider">
           <div className="testimonial-track" style={{ transform: `translateX(-${idx * 100}%)` }}>
-            {TESTIMONIALS.map(([quote, name]) => (
+            {TESTIMONIALS.map(({ quote, name }) => (
               <div key={name} className="testimonial-slide">
                 <p className="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
                 <p className="testimonial-quote">{quote}</p>
@@ -237,7 +222,7 @@ function Testimonials() {
             ))}
           </div>
           <div className="testimonial-dots">
-            {TESTIMONIALS.map((_, i) => <button key={i} type="button" className={`t-dot${i === idx ? ' active' : ''}`} onClick={() => setIdx(i)} aria-label={`Testimonial ${i + 1}`} />)}
+            {TESTIMONIALS.map((_, i) => <button key={i} type="button" className={`t-dot${i === idx ? ' active' : ''}`} onClick={() => setIdx(i)} aria-label={`${i + 1}`} />)}
           </div>
         </div>
       </div>
@@ -246,12 +231,14 @@ function Testimonials() {
 }
 
 function Faq() {
+  const { t } = useTranslation();
+  const FAQS = t('landing.faqs', { returnObjects: true });
   const [open, setOpen] = useState(null);
   return (
     <section className="section-inner reveal">
-      <h2 className="font-display" style={h2}>Frequently asked questions.</h2>
+      <h2 className="font-display" style={h2}>{t('landing.faqTitle')}</h2>
       <div className="faq-list" style={{ marginTop: '2rem', maxWidth: '44rem' }}>
-        {FAQS.map(([q, a], i) => (
+        {FAQS.map(({ q, a }, i) => (
           <div key={q} className={`faq-item${open === i ? ' open' : ''}`}>
             <button type="button" className="faq-q" onClick={() => setOpen(open === i ? null : i)}>{q} <span className="faq-caret">+</span></button>
             <div className="faq-a"><p>{a}</p></div>
@@ -264,6 +251,13 @@ function Faq() {
 
 /* ───────────── Page ───────────── */
 export default function Landing() {
+  const { t } = useTranslation();
+  const spot = t('landing.spot', { returnObjects: true });
+  const problems = t('landing.problems', { returnObjects: true });
+  const features = t('landing.features', { returnObjects: true });
+  const steps = t('landing.steps', { returnObjects: true });
+  const societies = t('landing.societies', { returnObjects: true });
+  const statLabels = t('landing.stats', { returnObjects: true });
   const root = useRef(null);
   useRevealOnScroll(root);
 
@@ -284,9 +278,11 @@ export default function Landing() {
 
       <section className="reveal" style={wrap}>
         <div className="spotlight-grid">
-          <Link to="/signup" className="spotlight-card reveal-item" style={{ background: 'var(--accent-blue)' }}><span className="tag">For Residents</span><h3>Report an issue in under a minute</h3><p>Category, photo, priority — done.</p></Link>
-          <a href="#features" className="spotlight-card reveal-item" style={{ background: 'var(--accent-orange)', transitionDelay: '80ms' }}><span className="tag">For Admins</span><h3>One dashboard for every complaint</h3><p>Filter, assign, resolve — no spreadsheets.</p></a>
-          <a href="#how-it-works" className="spotlight-card reveal-item" style={{ background: 'var(--accent-teal)', transitionDelay: '160ms' }}><span className="tag">For Workers</span><h3>Know exactly what's assigned to you</h3><p>See it, start it, close it.</p></a>
+          {SPOT_META.map((m, i) => {
+            const props = { className: 'spotlight-card reveal-item', style: { background: m.color, ...(m.delay ? { transitionDelay: m.delay } : {}) } };
+            const body = (<><span className="tag">{spot[i].tag}</span><h3>{spot[i].title}</h3><p>{spot[i].text}</p></>);
+            return m.to ? <Link key={i} to={m.to} {...props}>{body}</Link> : <a key={i} href={m.href} {...props}>{body}</a>;
+          })}
         </div>
       </section>
 
@@ -302,15 +298,15 @@ export default function Landing() {
               <img src="/images/9.jpg" alt="Maintenance technician at work" loading="lazy" />
             </div>
             <div>
-              <h2 className="font-display" style={{ ...h2, maxWidth: '42rem' }}>Small problems become frustrating when nobody knows who is handling them.</h2>
+              <h2 className="font-display" style={{ ...h2, maxWidth: '42rem' }}>{t('landing.problemTitle')}</h2>
               <div className="grid" style={{ gap: '0.85rem', marginTop: '1.75rem' }}>
-                {PROBLEMS.map((p, i) => (
+                {problems.map((p, i) => (
                   <div key={p} className="problem-card reveal-item" style={{ transitionDelay: `${i * 80}ms` }}>
                     <span className="dot-bullet" /><p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>{p}</p>
                   </div>
                 ))}
               </div>
-              <p style={{ marginTop: '2rem', fontSize: '0.875rem', fontWeight: 500, color: 'var(--primary)' }}>There's a better way &mdash; and it works from the very first complaint.</p>
+              <p style={{ marginTop: '2rem', fontSize: '0.875rem', fontWeight: 500, color: 'var(--primary)' }}>{t('landing.better')}</p>
             </div>
           </div>
         </div>
@@ -326,39 +322,39 @@ export default function Landing() {
 
       <section className="reveal" style={wrap}>
         <div className="stats-strip">
-          {[['5', 'Complaint Stages', 'blue'], ['3', 'Role Dashboards', 'orange'], ['8', 'Complaint Categories', 'teal'], ['100%', 'Digital Reporting', 'purple']].map(([n, l, c]) => (
-            <div key={l}><p className="font-display stats-num" style={{ color: `var(--accent-${c})` }}>{n}</p><p className="stats-label">{l}</p></div>
+          {STAT_META.map(([n, c], i) => (
+            <div key={c}><p className="font-display stats-num" style={{ color: `var(--accent-${c})` }}>{n}</p><p className="stats-label">{statLabels[i]}</p></div>
           ))}
         </div>
       </section>
 
       <section id="features" className="section-inner reveal">
-        <h2 className="font-display" style={h2}>Everything residents need, in one place.</h2>
+        <h2 className="font-display" style={h2}>{t('landing.featuresTitle')}</h2>
         <div className="grid feature-grid" style={{ gap: '1.25rem', marginTop: '2.5rem' }}>
-          {FEATURES.map((f, i) => (
-            <div key={f.title} className="feature-card reveal-item" style={{ transitionDelay: `${i * 70}ms` }}>
+          {FEATURE_META.map((f, i) => (
+            <div key={i} className="feature-card reveal-item" style={{ transitionDelay: `${i * 70}ms` }}>
               <div className="feature-icon" style={{ background: `${f.color}22`, color: f.color }}><Icon name={f.icon} size={19} /></div>
-              <h3 className="font-display font-bold">{f.title}</h3>
-              <p style={bodyText}>{f.text}</p>
+              <h3 className="font-display font-bold">{features[i].title}</h3>
+              <p style={bodyText}>{features[i].text}</p>
             </div>
           ))}
           <div className="feature-card reveal-item" style={{ transitionDelay: '350ms' }}>
             <div className="feature-icon" style={{ background: 'var(--chip-bg)', color: 'var(--text-secondary)' }}><Icon name="gate" size={17} /></div>
-            <h3 className="font-display font-bold" style={{ fontSize: '0.875rem' }}>Gate entry</h3>
-            <p style={{ ...bodyText, fontSize: '0.75rem' }}>A simple visitor log for the admin to keep track of who's on site.</p>
+            <h3 className="font-display font-bold" style={{ fontSize: '0.875rem' }}>{t('landing.gateTitle')}</h3>
+            <p style={{ ...bodyText, fontSize: '0.75rem' }}>{t('landing.gateText')}</p>
           </div>
         </div>
       </section>
 
       <section id="how-it-works" className="section-band reveal">
         <div className="section-inner-narrow">
-          <h2 className="font-display" style={h2}>From report to resolution.</h2>
+          <h2 className="font-display" style={h2}>{t('landing.howTitle')}</h2>
           <div className="grid steps-grid" style={{ gap: '1.5rem', marginTop: '2.5rem' }}>
-            {STEPS.map(([n, title, text, color], i) => (
+            {STEP_META.map(([n, color], i) => (
               <div key={n} className="reveal-item" style={{ transitionDelay: `${i * 90}ms` }}>
                 <div className="step-circle" style={color ? { background: color } : undefined}>{n}</div>
-                <h3 className="font-display font-bold" style={{ marginTop: '0.25rem' }}>{title}</h3>
-                <p style={bodyText}>{text}</p>
+                <h3 className="font-display font-bold" style={{ marginTop: '0.25rem' }}>{steps[i].title}</h3>
+                <p style={bodyText}>{steps[i].text}</p>
               </div>
             ))}
           </div>
@@ -367,13 +363,13 @@ export default function Landing() {
 
       <section className="section-band reveal">
         <div className="section-inner-narrow">
-          <h2 className="font-display" style={h2}>Fits any kind of housing society.</h2>
+          <h2 className="font-display" style={h2}>{t('landing.fitsTitle')}</h2>
           <div className="society-grid" style={{ marginTop: '2rem' }}>
-            {SOCIETIES.map(([img, title, sub], i) => (
-              <Link key={title} to="/signup" className="society-card reveal-item" style={{ transitionDelay: `${i * 90}ms` }}>
-                <img src={`/images/${img}.jpg`} alt={title} loading="lazy" />
+            {SOCIETY_IMAGES.map((img, i) => (
+              <Link key={img} to="/signup" className="society-card reveal-item" style={{ transitionDelay: `${i * 90}ms` }}>
+                <img src={`/images/${img}.jpg`} alt={societies[i].title} loading="lazy" />
                 <div className="overlay" />
-                <div className="label"><h4>{title}</h4><span>{sub}</span></div>
+                <div className="label"><h4>{societies[i].title}</h4><span>{societies[i].sub}</span></div>
               </Link>
             ))}
           </div>
@@ -385,9 +381,9 @@ export default function Landing() {
       <Faq />
 
       <section className="final-cta reveal" style={{ position: 'relative', overflow: 'hidden', backgroundImage: 'linear-gradient(rgba(18,58,107,0.82),rgba(18,58,107,0.88)),url(https://picsum.photos/seed/resicare-cta/1600/500)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <h2 className="font-display" style={{ ...h2, color: '#fff' }}>Keep your society running smoothly.</h2>
-        <p style={{ marginTop: '0.75rem', color: 'rgba(255,255,255,0.8)' }}>One place for complaints, updates and everyday maintenance.</p>
-        <Button size="lg" to="/signup" style={{ background: 'var(--card)', color: 'var(--primary)', marginTop: '1.75rem' }}>Get Started</Button>
+        <h2 className="font-display" style={{ ...h2, color: '#fff' }}>{t('landing.ctaTitle')}</h2>
+        <p style={{ marginTop: '0.75rem', color: 'rgba(255,255,255,0.8)' }}>{t('landing.ctaText')}</p>
+        <Button size="lg" to="/signup" style={{ background: 'var(--card)', color: 'var(--primary)', marginTop: '1.75rem' }}>{t('landing.nav.getStarted')}</Button>
       </section>
 
       <footer className="site-footer">
@@ -396,18 +392,18 @@ export default function Landing() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: '0.5rem' }}>
               <div className="brand-mark" style={{ width: 28, height: 28, fontSize: '0.875rem' }}>R</div><span className="font-display font-extrabold">ResiCare</span>
             </div>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>A simpler way to report, track and manage society maintenance issues — built for residents, admins and workers alike.</p>
+            <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>{t('landing.footerText')}</p>
           </div>
           <div>
-            <p style={label}>Product</p>
-            <div className="footer-links" style={{ flexDirection: 'column', gap: '0.6rem' }}><a href="#features">Features</a><a href="#how-it-works">How It Works</a><a href="#about">Who It's For</a></div>
+            <p style={label}>{t('landing.product')}</p>
+            <div className="footer-links" style={{ flexDirection: 'column', gap: '0.6rem' }}><a href="#features">{t('landing.nav.features')}</a><a href="#how-it-works">{t('landing.nav.how')}</a><a href="#about">{t('landing.whoFor')}</a></div>
           </div>
           <div>
-            <p style={label}>Account</p>
-            <div className="footer-links" style={{ flexDirection: 'column', gap: '0.6rem' }}><Link to="/login">Login</Link><Link to="/signup">Create Account</Link></div>
+            <p style={label}>{t('landing.account')}</p>
+            <div className="footer-links" style={{ flexDirection: 'column', gap: '0.6rem' }}><Link to="/login">{t('common.login')}</Link><Link to="/signup">{t('landing.createAccount')}</Link></div>
           </div>
         </div>
-        <p style={{ fontSize: '0.75rem', textAlign: 'center', marginTop: '2.5rem', color: 'var(--muted)' }}>&copy; 2026 ResiCare. All rights reserved.</p>
+        <p style={{ fontSize: '0.75rem', textAlign: 'center', marginTop: '2.5rem', color: 'var(--muted)' }}>{t('landing.rights')}</p>
       </footer>
     </div>
   );

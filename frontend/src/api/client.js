@@ -1,3 +1,4 @@
+import i18n from '../i18n';
 const API = import.meta.env.VITE_API_URL || '/api';
 const TOKEN_KEY = 'resicare_token';
 
@@ -35,7 +36,7 @@ async function request(path, { method = 'GET', body, form } = {}) {
   try {
     res = await fetch(`${API}${path}`, { method, headers, body: payload });
   } catch {
-    throw new ApiError('Cannot reach the server. Check that the backend is running.', 0);
+    throw new ApiError(i18n.t('common.cannotReach'), 0);
   }
   const data = res.status === 204 ? null : await res.json().catch(() => null);
 
@@ -44,7 +45,7 @@ async function request(path, { method = 'GET', body, form } = {}) {
       clearToken();
       window.dispatchEvent(new Event('resicare:unauthorized'));
     }
-    throw new ApiError((data && data.error) || 'Something went wrong.', res.status, data && data.fields);
+    throw new ApiError((data && data.error) || i18n.t('common.somethingWrong'), res.status, data && data.fields);
   }
   return data;
 }

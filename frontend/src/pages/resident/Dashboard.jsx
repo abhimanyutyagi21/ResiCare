@@ -4,8 +4,10 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { useFetch } from '../../hooks/useFetch.js';
 import { api } from '../../api/client.js';
 import { byNewest, isDone } from '../../utils/format.js';
+import { useTranslation } from 'react-i18next';
 
 export default function ResidentDashboard() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const complaints = useFetch(() => api.complaints.list());
   const announcements = useFetch(() => api.announcements.list());
@@ -26,24 +28,24 @@ export default function ResidentDashboard() {
   return (
     <>
       <PageHeader
-        title={`Good morning, ${user.name.split(' ')[0]}`}
-        subtitle="Here's what's happening with your complaints and society."
-        action={<Button icon="plus" to="/resident/complaints/new">Report an Issue</Button>}
+        title={t('resident.greeting', { name: user.name.split(' ')[0] })}
+        subtitle={t('resident.dashSub')}
+        action={<Button icon="plus" to="/resident/complaints/new">{t('common.reportIssue')}</Button>}
       />
       <div className="grid stat-grid" style={{ gap: '1rem', marginBottom: '2rem' }}>
-        <StatCard label="Active Complaints" value={stats.active} />
-        <StatCard label="Pending" value={stats.pending} tone="warning" />
-        <StatCard label="In Progress" value={stats.progress} />
-        <StatCard label="Resolved" value={stats.resolved} tone="success" />
+        <StatCard label={t('resident.active')} value={stats.active} />
+        <StatCard label={t('resident.pending')} value={stats.pending} tone="warning" />
+        <StatCard label={t('resident.inProgress')} value={stats.progress} />
+        <StatCard label={t('resident.resolved')} value={stats.resolved} tone="success" />
       </div>
       <div className="dash-grid">
         <div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-            <h2 className="font-display font-bold">Recent complaints</h2>
-            <Link to="/resident/complaints" style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--primary)' }}>View all</Link>
+            <h2 className="font-display font-bold">{t('resident.recent')}</h2>
+            <Link to="/resident/complaints" style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--primary)' }}>{t('common.viewAll')}</Link>
           </div>
           {recent.length === 0 ? (
-            <EmptyState title="No complaints yet" message="Report an issue and it will appear here." actionLabel="Report an Issue" actionTo="/resident/complaints/new" />
+            <EmptyState title={t('resident.noComplaints')} message={t('resident.noComplaintsMsg')} actionLabel={t('common.reportIssue')} actionTo="/resident/complaints/new" />
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {recent.map((c) => <ComplaintCard key={c.id} complaint={c} to={`/resident/complaints/${c.id}`} />)}
@@ -51,10 +53,10 @@ export default function ResidentDashboard() {
           )}
         </div>
         <div>
-          <h2 className="font-display font-bold" style={{ marginBottom: '0.75rem' }}>Announcements</h2>
+          <h2 className="font-display font-bold" style={{ marginBottom: '0.75rem' }}>{t('nav.announcements')}</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {recentAnn.map((a) => <AnnouncementCard key={a.id} announcement={a} />)}
-            <Button variant="secondary" to="/resident/announcements" style={{ width: '100%' }}>View All Announcements</Button>
+            <Button variant="secondary" to="/resident/announcements" style={{ width: '100%' }}>{t('resident.viewAllAnn')}</Button>
           </div>
         </div>
       </div>

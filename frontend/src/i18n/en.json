@@ -1,0 +1,514 @@
+{
+  "common": {
+    "all": "All",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "view": "View",
+    "viewAll": "View all",
+    "back": "Back",
+    "login": "Login",
+    "logout": "Logout",
+    "reportIssue": "Report an Issue",
+    "assign": "Assign",
+    "loading": "Loading…",
+    "tryAgain": "Try again",
+    "somethingWrong": "Something went wrong.",
+    "close": "Close",
+    "email": "Email",
+    "phone": "Phone",
+    "fullName": "Full Name",
+    "tower": "Tower",
+    "flat": "Flat",
+    "floor": "Floor",
+    "password": "Password",
+    "role": "Role",
+    "specialization": "Specialization",
+    "title": "Title",
+    "description": "Description",
+    "category": "Category",
+    "priority": "Priority",
+    "date": "Date",
+    "optional": "Optional",
+    "cannotReach": "Cannot reach the server. Check that the backend is running.",
+    "preferenceSaved": "Preference saved"
+  },
+  "lang": {
+    "label": "Language",
+    "switch": "Change language",
+    "en": "English",
+    "hi": "हिन्दी"
+  },
+  "theme": {
+    "toggle": "Toggle dark mode",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "myComplaints": "My Complaints",
+    "reportIssue": "Report Issue",
+    "announcements": "Announcements",
+    "feedback": "Feedback",
+    "profile": "Profile",
+    "settings": "Settings",
+    "complaints": "Complaints",
+    "gateEntry": "Gate Entry",
+    "assignedComplaints": "Assigned Complaints",
+    "openMenu": "Open menu"
+  },
+  "role": {
+    "resident": "Resident",
+    "admin": "Admin",
+    "worker": "Worker"
+  },
+  "status": {
+    "Pending": "Pending",
+    "Assigned": "Assigned",
+    "In Progress": "In Progress",
+    "Resolved": "Resolved",
+    "Closed": "Closed"
+  },
+  "priority": {
+    "Low": "Low",
+    "Medium": "Medium",
+    "High": "High",
+    "Emergency": "Emergency"
+  },
+  "category": {
+    "Plumbing": "Plumbing",
+    "Electrical": "Electrical",
+    "Lift": "Lift",
+    "Carpentry": "Carpentry",
+    "Cleaning": "Cleaning",
+    "Security": "Security",
+    "Parking": "Parking",
+    "Other": "Other"
+  },
+  "annCategory": {
+    "General": "General",
+    "Maintenance": "Maintenance",
+    "Emergency": "Emergency",
+    "Security": "Security",
+    "Events": "Events"
+  },
+  "annPriority": {
+    "Normal": "Normal",
+    "Important": "Important",
+    "Emergency": "Emergency"
+  },
+  "spec": {
+    "Electrician": "Electrician",
+    "Plumber": "Plumber",
+    "Carpenter": "Carpenter",
+    "Cleaner": "Cleaner",
+    "Lift Technician": "Lift Technician"
+  },
+  "auth": {
+    "sideTitle": "Report an issue. Track the repair. Stay updated.",
+    "sideText": "One place for residents, admins and workers to manage everyday society maintenance.",
+    "login": {
+      "title": "Log in to ResiCare",
+      "subtitle": "Enter your details to access your dashboard.",
+      "iAm": "I am a",
+      "emailPlaceholder": "Enter your email",
+      "passwordPlaceholder": "Enter your password",
+      "remember": "Remember me",
+      "forgot": "Forgot password?",
+      "resetUnavailable": "Password reset isn't available yet.",
+      "fillBoth": "Please enter your email and password.",
+      "submit": "Login",
+      "busy": "Logging in…",
+      "welcome": "Welcome back, {{role}}!",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign up",
+      "demo": "Demo access (seeded data)"
+    },
+    "signup": {
+      "title": "Create your account",
+      "subtitle": "Join ResiCare to get started.",
+      "namePlaceholder": "e.g. Ananya Verma",
+      "phonePlaceholder": "10-digit phone number",
+      "flatNumber": "Flat Number",
+      "inviteCode": "Admin invite code",
+      "inviteHint": "Ask your society committee for this code.",
+      "passwordPlaceholder": "At least 6 characters",
+      "confirm": "Confirm Password",
+      "confirmPlaceholder": "Re-enter your password",
+      "submit": "Create Account",
+      "busy": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Login",
+      "created": "Account created. Please log in.",
+      "errName": "Please enter your full name.",
+      "errEmail": "Please enter a valid email.",
+      "errPhone": "Please enter a valid phone number.",
+      "errPassword": "Password must be at least 6 characters.",
+      "errConfirm": "Passwords do not match.",
+      "errInvite": "An admin invite code is required."
+    },
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "ui": {
+    "removeFile": "Remove file",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "proof": "Proof"
+  },
+  "resident": {
+    "greeting": "Good morning, {{name}}",
+    "dashSub": "Here's what's happening with your complaints and society.",
+    "active": "Active Complaints",
+    "pending": "Pending",
+    "inProgress": "In Progress",
+    "resolved": "Resolved",
+    "recent": "Recent complaints",
+    "noComplaints": "No complaints yet",
+    "noComplaintsMsg": "Report an issue and it will appear here.",
+    "viewAllAnn": "View All Announcements",
+    "myTitle": "My Complaints",
+    "mySub": "All the issues you've reported.",
+    "nothingYet": "Nothing to show yet",
+    "nothingYetMsg": "Report your first issue and track it here.",
+    "fbTitle": "Feedback",
+    "fbSub": "Feedback you've submitted for resolved complaints.",
+    "noFb": "No feedback yet",
+    "noFbMsg": "Once a complaint is closed, you can rate the service here."
+  },
+  "newComplaint": {
+    "title": "Report an Issue",
+    "subtitle": "Tell us what needs attention.",
+    "issueTitle": "Issue Title",
+    "titlePlaceholder": "e.g. Kitchen tap leaking",
+    "descPlaceholder": "Describe the issue in detail",
+    "location": "Location",
+    "proof": "Proof (photo or video) — required",
+    "upload": "Upload photo(s) or video(s) of the issue",
+    "submit": "Submit Complaint",
+    "busy": "Submitting…",
+    "errTitle": "Please enter a title for the issue.",
+    "errDesc": "Please enter a description.",
+    "errLocation": "Please enter tower and flat.",
+    "errProof": "Please attach at least one photo or video as proof — this helps us verify genuine complaints.",
+    "maxFiles": "You can attach up to {{max}} files.",
+    "maxVideo": "Videos must be under {{mb}} MB.",
+    "success": "Complaint submitted successfully — {{id}}"
+  },
+  "details": {
+    "notFound": "Complaint not found",
+    "notFoundMsg": "This complaint may have been removed.",
+    "backToComplaints": "Back to complaints",
+    "floor": "Floor {{floor}}",
+    "assignedTo": "Assigned to {{name}}",
+    "notAssigned": "Not yet assigned",
+    "status": "Status",
+    "activity": "Activity",
+    "howWas": "How was the service?",
+    "helps": "Your feedback helps the society improve.",
+    "optionalComment": "Optional comment",
+    "submitFb": "Submit Feedback",
+    "fbSubmitted": "Feedback submitted",
+    "alreadyFb": "Thanks — you've already submitted feedback for this complaint.",
+    "adminActions": "Admin actions",
+    "reassign": "Reassign Worker",
+    "assignWorker": "Assign Worker",
+    "changePriority": "Change Priority",
+    "updateStatus": "Update Status",
+    "startWork": "Start Work",
+    "markResolved": "Mark Resolved",
+    "statusUpdated": "Status updated",
+    "resolvedMsg": "The worker has marked this issue as resolved. Please confirm once you've checked it.",
+    "confirmRes": "Confirm Resolution",
+    "resConfirmed": "Resolution confirmed",
+    "workerAssigned": "Worker assigned successfully",
+    "priorityUpdated": "Priority updated",
+    "log": {
+      "submitted": "Complaint submitted.",
+      "started": "Work started.",
+      "resolvedByWorker": "Marked as resolved by worker.",
+      "confirmed": "Resident confirmed resolution. Complaint closed.",
+      "assigned": "Assigned to {{name}}.",
+      "priority": "Priority changed to {{value}}.",
+      "status": "Status updated to {{value}} by admin."
+    }
+  },
+  "admin": {
+    "greeting": "Good morning, Admin",
+    "overview": "Here's your society maintenance overview.",
+    "total": "Total Complaints",
+    "highPriority": "High Priority",
+    "emergency_one": "{{count}} emergency complaint needs attention",
+    "emergency_other": "{{count}} emergency complaints need attention",
+    "allComplaints": "All Complaints",
+    "search": "Search ID, title, resident",
+    "found_one": "{{count}} complaint found",
+    "found_other": "{{count}} complaints found",
+    "noMatch": "No complaints match",
+    "noMatchMsg": "Try adjusting your filters.",
+    "th": {
+      "id": "ID",
+      "issue": "Issue",
+      "resident": "Resident",
+      "category": "Category",
+      "priority": "Priority",
+      "status": "Status",
+      "worker": "Worker",
+      "date": "Date"
+    },
+    "fbSub": "What residents are saying about resolved complaints.",
+    "totalFb": "Total Feedback",
+    "avgRating": "Average Rating",
+    "fbEmptyMsg": "Feedback submitted by residents will appear here."
+  },
+  "gate": {
+    "title": "Gate Entry",
+    "subtitle": "A simple visitor log for the society.",
+    "record": "Record Visitor",
+    "inside": "Currently Inside",
+    "noneInside": "No visitors inside",
+    "noneInsideMsg": "Recorded visitors will appear here until they exit.",
+    "markExit": "Mark Exit",
+    "flatLabel": "Flat {{flat}}",
+    "in": "In: {{time}}",
+    "out": "Out: {{time}}",
+    "recent": "Recent Entries",
+    "noHistory": "No history yet.",
+    "visitorName": "Visitor Name",
+    "contact": "Contact Number",
+    "purpose": "Purpose",
+    "purposePlaceholder": "Guest, delivery, cab, etc.",
+    "residentFlat": "Resident / Flat",
+    "flatPlaceholder": "e.g. A-304",
+    "vehicle": "Vehicle Number",
+    "saveEntry": "Save Entry",
+    "recorded": "Visitor recorded",
+    "exited": "Visitor marked as exited"
+  },
+  "worker": {
+    "hello": "Hello, {{name}}",
+    "sub": "Here are the complaints assigned to you.",
+    "assigned": "Assigned",
+    "yourTasks": "Your tasks",
+    "noTasks": "No tasks assigned yet",
+    "noTasksMsg": "New work will appear here.",
+    "assignedSub": "Everything assigned to you."
+  },
+  "ann": {
+    "title": "Announcements",
+    "subAdmin": "Publish updates for residents.",
+    "subOther": "Stay informed about your society.",
+    "publish": "Publish Announcement",
+    "caughtUp": "You're all caught up",
+    "caughtUpMsg": "There are no new society announcements.",
+    "editTitle": "Edit Announcement",
+    "updated": "Announcement updated",
+    "published": "Announcement published",
+    "deleted": "Announcement deleted",
+    "deleteTitle": "Delete this announcement?",
+    "deleteMsg": "This action cannot be undone."
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Your account details.",
+    "save": "Save Changes",
+    "updated": "Profile updated"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your preferences.",
+    "notifications": "Notification preferences",
+    "emailNotif": "Email notifications",
+    "smsNotif": "SMS notifications",
+    "appearance": "Appearance",
+    "language": "Language"
+  },
+  "landing": {
+    "nav": {
+      "features": "Features",
+      "how": "How It Works",
+      "about": "About",
+      "getStarted": "Get Started",
+      "toggleMenu": "Toggle menu"
+    },
+    "badge": "★ Built for Indian housing societies",
+    "heroTitle": "A simpler way to manage your society.",
+    "heroSub": "Report maintenance issues, track repairs, and stay updated with everything happening in your residential community.",
+    "seeHow": "See How It Works",
+    "mockActive": "Active",
+    "mockPending": "Pending",
+    "mockResolved": "Resolved",
+    "mockRow1": "Lift making loud noise",
+    "mockRow2": "Kitchen tap leaking",
+    "mockRow3": "Power socket sparking",
+    "mockNotice": "📣 Water supply maintenance on Sunday, 10 AM–2 PM.",
+    "spot": [
+      {
+        "tag": "For Residents",
+        "title": "Report an issue in under a minute",
+        "text": "Category, photo, priority — done."
+      },
+      {
+        "tag": "For Admins",
+        "title": "One dashboard for every complaint",
+        "text": "Filter, assign, resolve — no spreadsheets."
+      },
+      {
+        "tag": "For Workers",
+        "title": "Know exactly what's assigned to you",
+        "text": "See it, start it, close it."
+      }
+    ],
+    "problemTitle": "Small problems become frustrating when nobody knows who is handling them.",
+    "problems": [
+      "Complaints shared over WhatsApp groups get buried in minutes.",
+      "Phone calls and verbal requests leave no record of what was promised.",
+      "Nobody is clearly responsible, so issues sit unresolved.",
+      "Announcements posted on noticeboards go unnoticed."
+    ],
+    "better": "There's a better way — and it works from the very first complaint.",
+    "stats": [
+      "Complaint Stages",
+      "Role Dashboards",
+      "Complaint Categories",
+      "Digital Reporting"
+    ],
+    "featuresTitle": "Everything residents need, in one place.",
+    "features": [
+      {
+        "title": "Maintenance complaints",
+        "text": "Residents report issues with a category, location, priority and an optional photo."
+      },
+      {
+        "title": "Complaint tracking",
+        "text": "Every complaint moves through Pending, Assigned, In Progress, Resolved and Closed."
+      },
+      {
+        "title": "Announcements",
+        "text": "Admins publish updates residents actually see — general, maintenance, security or emergency."
+      },
+      {
+        "title": "Role-based dashboards",
+        "text": "Residents, admins and workers each get a dashboard built for what they need to do."
+      },
+      {
+        "title": "Feedback",
+        "text": "Residents rate the resolution once a complaint is closed, so quality stays visible."
+      }
+    ],
+    "gateTitle": "Gate entry",
+    "gateText": "A simple visitor log for the admin to keep track of who's on site.",
+    "howTitle": "From report to resolution.",
+    "steps": [
+      {
+        "title": "Report",
+        "text": "A resident reports a maintenance issue with the details that matter."
+      },
+      {
+        "title": "Assign",
+        "text": "The admin reviews the complaint and assigns it to a worker."
+      },
+      {
+        "title": "Resolve",
+        "text": "The worker updates the status as the work gets done."
+      },
+      {
+        "title": "Close",
+        "text": "The resident confirms the fix and leaves feedback."
+      }
+    ],
+    "fitsTitle": "Fits any kind of housing society.",
+    "societies": [
+      {
+        "title": "High-Rise Towers",
+        "sub": "Multiple blocks, hundreds of flats"
+      },
+      {
+        "title": "Gated Villas",
+        "sub": "Independent homes, one gate"
+      },
+      {
+        "title": "Small Societies",
+        "sub": "A handful of buildings, tight-knit"
+      }
+    ],
+    "builtTitle": "Built for everyone in the society.",
+    "builtSub": "Click a role to see what their day looks like on ResiCare.",
+    "roles": {
+      "resident": {
+        "title": "Report it once. Watch it get fixed.",
+        "text": "Snap a photo, pick a category and priority, and drop a pin on the location — your complaint is in the queue with a status you can track anytime.",
+        "bullets": [
+          "Live status: Pending → Assigned → In Progress → Resolved",
+          "Push updates when your issue moves forward",
+          "Rate the fix once it's closed"
+        ],
+        "cta": "Sign up as a resident"
+      },
+      "admin": {
+        "title": "Every complaint, one queue.",
+        "text": "See every open issue across the society, assign it to the right worker in a tap, and publish announcements residents actually read.",
+        "bullets": [
+          "Filter by tower, category or urgency",
+          "Assign & reassign workers instantly",
+          "Broadcast general, maintenance or emergency updates"
+        ],
+        "cta": "Sign up as an admin"
+      },
+      "worker": {
+        "title": "Your job list, always up to date.",
+        "text": "No more phone calls chasing details — see what's assigned to you, where it is, and mark it done straight from your phone.",
+        "bullets": [
+          "Jobs sorted by priority automatically",
+          "Update status on site, no paperwork",
+          "Full history of every job you've closed"
+        ],
+        "cta": "Sign up as a worker"
+      }
+    },
+    "testimonialsTitle": "What people say after switching.",
+    "testimonials": [
+      {
+        "quote": "\"We used to chase people on a WhatsApp group for every leaking pipe. Now every complaint has an owner and a status.\"",
+        "name": "Priya Nair — Committee Secretary, Bengaluru"
+      },
+      {
+        "quote": "\"Residents can finally see who's fixing what and when. Complaints about 'nothing gets done' have dropped a lot.\"",
+        "name": "Rohit Malhotra — Resident, Gurugram"
+      },
+      {
+        "quote": "\"My whole day used to be scattered phone calls. Now I just open my queue and know exactly where to go next.\"",
+        "name": "Sunil Kumar — Maintenance Worker, Pune"
+      }
+    ],
+    "faqTitle": "Frequently asked questions.",
+    "faqs": [
+      {
+        "q": "Is ResiCare free to use?",
+        "a": "Yes — you can sign up and try it with any of the three roles, free."
+      },
+      {
+        "q": "Where is my data stored?",
+        "a": "Your data is stored on the ResiCare server and protected behind your account login."
+      },
+      {
+        "q": "Can one society have residents, admins and workers together?",
+        "a": "Yes — that's the whole idea. Each role gets its own dashboard, but they all work off the same complaints."
+      },
+      {
+        "q": "What happens after a complaint is marked resolved?",
+        "a": "The resident gets notified and can leave a rating, closing the loop on that issue."
+      }
+    ],
+    "ctaTitle": "Keep your society running smoothly.",
+    "ctaText": "One place for complaints, updates and everyday maintenance.",
+    "footerText": "A simpler way to report, track and manage society maintenance issues — built for residents, admins and workers alike.",
+    "product": "Product",
+    "whoFor": "Who It's For",
+    "account": "Account",
+    "createAccount": "Create Account",
+    "rights": "© 2026 ResiCare. All rights reserved."
+  }
+}

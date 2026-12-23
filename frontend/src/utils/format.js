@@ -1,5 +1,5 @@
 import i18n from '../i18n';
-const loc = () => (i18n.language === 'hi' ? 'hi-IN' : loc());
+const loc = () => (i18n.language === 'hi' ? 'hi-IN' : 'en-IN');
 
 export function fmtDate(iso) {
   return new Date(iso).toLocaleDateString(loc(), { day: '2-digit', month: 'short', year: 'numeric' });
